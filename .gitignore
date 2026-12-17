@@ -1,0 +1,6 @@
+.features/
+__pycache__/
+*.py[cod]
+.env/
+.venv/
+review_pages/
