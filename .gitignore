@@ -4,3 +4,6 @@ __pycache__/
 .env/
 .venv/
 review_pages/
+
+# Locally generated foreground diagnostics
+results/reviewed/foreground_examples.jpg
