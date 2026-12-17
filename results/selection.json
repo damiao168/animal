@@ -1,0 +1,49 @@
+{
+  "pre_review_best": "cls",
+  "selected": "cls",
+  "validation": {
+    "baseline": {
+      "epoch": 20,
+      "train_loss": 0.19955515014813918,
+      "correct": 2396,
+      "n": 2618,
+      "accuracy": 0.9152024446142093,
+      "loss": 0.2770196795463562
+    },
+    "cls": {
+      "epoch": 13,
+      "train_loss": 0.01578375161528724,
+      "correct": 2596,
+      "n": 2618,
+      "accuracy": 0.9915966386554622,
+      "loss": 0.043602872639894485
+    },
+    "pooled": {
+      "epoch": 5,
+      "train_loss": 0.02332171685511623,
+      "correct": 2595,
+      "n": 2618,
+      "accuracy": 0.9912146676852559,
+      "loss": 0.04121103882789612
+    },
+    "fusion": {
+      "epoch": 13,
+      "train_loss": 0.009979268110243873,
+      "correct": 2593,
+      "n": 2618,
+      "accuracy": 0.9904507257448434,
+      "loss": 0.043367113918066025
+    },
+    "cleaned": {
+      "epoch": 3,
+      "train_loss": 0.022534009558689113,
+      "correct": 2595,
+      "n": 2618,
+      "accuracy": 0.9912146676852559,
+      "loss": 0.045522768050432205
+    }
+  },
+  "relabelled": 31,
+  "excluded": 48,
+  "retained": 20895
+}
