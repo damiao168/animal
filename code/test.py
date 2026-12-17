@@ -16,8 +16,10 @@ from model import LinearProbe, matrix, torch
 from train import score, labels
 
 
-def predict(checkpoint):
-    state = torch.load(OUT / f"{checkpoint}.pt", map_location="cpu", weights_only=True)
+def predict(checkpoint, out=OUT, manifest=None):
+    state = torch.load(out / f"{checkpoint}.pt", map_location="cpu", weights_only=True)
+    if manifest and (state.get("training_rows_sha256") != manifest or state["stage"] != checkpoint):
+        raise ValueError(f"Wrong reviewed checkpoint: {checkpoint}")
     x = matrix(state["stage"], "test")
     head = LinearProbe(x.shape[1])
     head.load_state_dict(state["state"])
@@ -32,7 +34,7 @@ def compare(pred, y, ref):
     return {"newly_correct": better, "newly_wrong": worse, "mcnemar_exact_p": p}
 
 
-def plots(cm, y, pred):
+def plots(cm, y, pred, out=OUT):
     fig, ax = plt.subplots(figsize=(8.1, 7.1), layout="constrained")
     cmap = LinearSegmentedColormap.from_list("teal", ["#fffbef", "#a3cfc9", "#015b60"])
     rates = cm / cm.sum(1, keepdims=True)
@@ -44,7 +46,7 @@ def plots(cm, y, pred):
     ax.set_yticks(range(10), CLASSES)
     ax.set(xlabel="Predicted class", ylabel="Original test label")
     ax.set_title("Test confusion matrix   /   counts, shaded by row proportion", pad=14)
-    fig.savefig(OUT / "confusion.png", dpi=156)
+    fig.savefig(out / "confusion.png", dpi=156)
     plt.close(fig)
     # Deterministic, balanced display: up to one example per original class.
     fig, axes = plt.subplots(2, 5, figsize=(10, 4.4), layout="constrained")
@@ -62,18 +64,19 @@ def plots(cm, y, pred):
                 ax.imshow(rgb(z, path))
                 ax.set_title(f"{CLASSES[y[i]]} / {CLASSES[pred[i]]}", fontsize=10,
                              color="#015b60" if not row else "#a34839")
-    fig.savefig(OUT / "examples.jpg", dpi=140)
+    fig.savefig(out / "examples.jpg", dpi=140)
     plt.close(fig)
     return shown
 
 
-def run():
-    plan = json.loads((OUT / "selection.json").read_text())
-    selected, source = plan["selected"], plan["pre_review_best"]
+def run(out=OUT):
+    plan = json.loads((out / "selection.json").read_text())
+    selected = plan["selected"]
+    manifest = plan.get("training", {}).get("training_rows_sha256")
     y = labels("test")
     results, predictions = {}, {}
     for name in plan["validation"]:
-        logits = predict(name)
+        logits = predict(name, out, manifest)
         results[name] = score(logits, y)
         predictions[name] = logits.argmax(1)
         if name == selected:
@@ -82,13 +85,13 @@ def run():
     pred = predictions[selected]
     cm = confusion_matrix(y, pred, labels=list(range(len(CLASSES))))
     assert cm.sum() == len(y) and int(cm.trace()) == results[selected]["correct"]
-    with (OUT / "predictions.csv").open("w", newline="", encoding="utf-8") as f:
+    with (out / "predictions.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["relative_path", "original", "predicted", "confidence", *predictions])
         for i, (path, label) in enumerate(split_rows("test")):
             writer.writerow([path, CLASSES[label], CLASSES[pred[i]], round(float(confidence[i]), 7),
                              *[CLASSES[p[i]] for p in predictions.values()]])
-    with (OUT / "confusion.csv").open("w", newline="", encoding="utf-8") as f:
+    with (out / "confusion.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["true / predicted"] + CLASSES)
         writer.writerows([[label] + row for label, row in zip(CLASSES, cm.tolist())])
@@ -98,11 +101,19 @@ def run():
     data = {"selected": selected, "test": results, "report": report,
             "selected_wilson_95": list(ci), "confusion": cm.tolist(),
             "vs_baseline": compare(pred, y, predictions["baseline"]),
-            "cleaned_vs_source": compare(predictions["cleaned"], y, predictions[source]),
-            "examples": plots(cm, y, pred)}
-    (OUT / "test.json").write_text(json.dumps(data, indent=2)+"\n")
+            "examples": plots(cm, y, pred, out)}
+    if "cleaned" in predictions:
+        source = plan["pre_review_best"]
+        data["cleaned_vs_source"] = compare(predictions["cleaned"], y, predictions[source])
+    else:
+        data["training_rows_sha256"] = manifest
+    (out / "test.json").write_text(json.dumps(data, indent=2)+"\n")
 
 
 if __name__ == "__main__":
     torch.set_num_threads(7)
-    run()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reviewed", action="store_true")
+    args = parser.parse_args()
+    run(OUT / "reviewed" if args.reviewed else OUT)

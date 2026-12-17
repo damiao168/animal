@@ -26,9 +26,7 @@ cow/cow_1320.jpeg,cow,horse,花斑母马与正在吃奶的小马
 sheep/sheep_0870.jpeg,sheep,horse,一匹棕色小马，马鬃与笼头清晰
 squirrel/squirrel_1303.jpeg,squirrel,dog,两只戴有红蓝项圈的狗在玩耍
 sheep/sheep_1072.jpeg,sheep,horse,两匹矮种马，长鬃和马蹄清晰
-sheep/sheep_1405.jpeg,sheep,cow,围栏旁站着白牛，颈部垂皮明显
 sheep/sheep_0379.jpeg,sheep,cow,戴格纹围巾的小牛，宽鼻和牛耳清晰
-sheep/sheep_0937.jpeg,sheep,cow,白牛站在铁丝网旁，颈部垂皮明显
 sheep/sheep_0508.jpeg,sheep,cow,草场远处为一排黑牛，牛身轮廓可辨
 butterfly/butterfly_1451.jpeg,butterfly,exclude,两只金属色甲虫，未见蝴蝶
 chicken/chicken_2625.jpeg,chicken,exclude,足球比赛画面，未见鸡
@@ -48,7 +46,7 @@ cat/cat_1443.jpg,cat,exclude,山地风景，未见猫
 cat/cat_0081.jpeg,cat,exclude,儿童面部彩绘，未见猫
 butterfly/butterfly_1600.jpeg,butterfly,exclude,绿色鬣蜥特写，未见蝴蝶
 chicken/chicken_1966.jpeg,chicken,exclude,山谷城镇全景，未见鸡
-sheep/sheep_0395.jpeg,sheep,exclude,黑色山羊，未见马
+sheep/sheep_0395.jpeg,sheep,exclude,黑色山羊，与 sheep（绵羊）的类别边界不明确，暂排除
 dog/dog_4389.jpeg,dog,exclude,雪地奔跑的狐狸，未见家犬
 dog/dog_3456.jpeg,dog,exclude,菜园，未见狗
 dog/dog_1111.jpeg,dog,exclude,游戏截图，未见狗

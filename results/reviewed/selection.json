@@ -1,0 +1,57 @@
+{
+  "training": {
+    "original": 20943,
+    "relabelled": 29,
+    "excluded": 48,
+    "retained": 20895,
+    "counts": {
+      "squirrel": 1486,
+      "spider": 3850,
+      "dog": 3887,
+      "horse": 2105,
+      "sheep": 1447,
+      "elephant": 1156,
+      "butterfly": 1685,
+      "cow": 1478,
+      "chicken": 2470,
+      "cat": 1331
+    },
+    "corrections_sha256": "a52cc1ead0ce82dc65ad92fe714ece6f25102139aae0480cfae38361b84c2977",
+    "training_rows_sha256": "4351ea04e9342b57ceccdbceeafbe8367e90c07a71f5d10be9c683e615075094"
+  },
+  "selected": "pooled",
+  "validation": {
+    "baseline": {
+      "epoch": 17,
+      "train_loss": 0.19202651935891404,
+      "correct": 2395,
+      "n": 2618,
+      "accuracy": 0.9148204736440031,
+      "loss": 0.27724647521972656
+    },
+    "cls": {
+      "epoch": 3,
+      "train_loss": 0.02257365291172892,
+      "correct": 2594,
+      "n": 2618,
+      "accuracy": 0.9908326967150497,
+      "loss": 0.04537730664014816
+    },
+    "pooled": {
+      "epoch": 15,
+      "train_loss": 0.004647238398174488,
+      "correct": 2595,
+      "n": 2618,
+      "accuracy": 0.9912146676852559,
+      "loss": 0.04435856640338898
+    },
+    "fusion": {
+      "epoch": 15,
+      "train_loss": 0.003954414560986167,
+      "correct": 2594,
+      "n": 2618,
+      "accuracy": 0.9908326967150497,
+      "loss": 0.046781737357378006
+    }
+  }
+}

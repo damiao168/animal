@@ -1,0 +1,56 @@
+{
+  "n": 2618,
+  "reference_correct": 2590,
+  "groups": {
+    "three": {
+      "member_disagreements": 11,
+      "hard_ties": 1
+    },
+    "four": {
+      "member_disagreements": 218,
+      "hard_ties": 6
+    }
+  },
+  "metrics": {
+    "three_soft": {
+      "correct": 2590,
+      "accuracy": 0.9893048128342246,
+      "macro_f1": 0.9885407727290639,
+      "vs_reference": {
+        "newly_correct": 0,
+        "newly_wrong": 0,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "three_hard": {
+      "correct": 2590,
+      "accuracy": 0.9893048128342246,
+      "macro_f1": 0.9885407727290639,
+      "vs_reference": {
+        "newly_correct": 0,
+        "newly_wrong": 0,
+        "mcnemar_exact_p": 1.0
+      }
+    },
+    "four_soft": {
+      "correct": 2593,
+      "accuracy": 0.9904507257448434,
+      "macro_f1": 0.9891201035978121,
+      "vs_reference": {
+        "newly_correct": 6,
+        "newly_wrong": 3,
+        "mcnemar_exact_p": 0.5078125
+      }
+    },
+    "four_hard": {
+      "correct": 2595,
+      "accuracy": 0.9912146676852559,
+      "macro_f1": 0.9900957320380867,
+      "vs_reference": {
+        "newly_correct": 5,
+        "newly_wrong": 0,
+        "mcnemar_exact_p": 0.0625
+      }
+    }
+  }
+}
